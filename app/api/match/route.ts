@@ -40,7 +40,10 @@ export async function POST(req: NextRequest) {
 
     // Try Supabase vector search first, fall back to mock data with cosine similarity
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-    const isSupabaseConfigured = supabaseUrl && supabaseUrl !== 'your_supabase_project_url'
+    const isSupabaseConfigured = supabaseUrl &&
+      supabaseUrl !== 'your_supabase_project_url' &&
+      supabaseUrl !== 'placeholder' &&
+      supabaseUrl.startsWith('https://')
 
     if (isSupabaseConfigured) {
       const { supabaseAdmin } = await import('@/lib/supabase')
